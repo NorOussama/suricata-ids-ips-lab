@@ -1,0 +1,3 @@
+{"timestamp":"2026-10-29T19:43:10.556463+0000","event_type":"http","flow_id":1945509259955084,"src_ip":"10.12.10.10","dest_ip":"10.12.20.10","method":"GET","url":"/","status":200,"sid":null,"rev":null,"action":null,"signature":null}
+{"timestamp":"2026-10-29T19:43:19.391102+0000","event_type":"alert","flow_id":2224996294054208,"src_ip":"10.12.10.10","dest_ip":"10.12.20.10","method":"GET","url":"/lab-test.txt","status":200,"sid":1000002,"rev":1,"action":"allowed","signature":"G12 LAB HTTP test resource requested"}
+{"timestamp":"2026-10-29T19:43:19.391102+0000","event_type":"http","flow_id":2224996294054208,"src_ip":"10.12.10.10","dest_ip":"10.12.20.10","method":"GET","url":"/lab-test.txt","status":200,"sid":null,"rev":null,"action":null,"signature":null}

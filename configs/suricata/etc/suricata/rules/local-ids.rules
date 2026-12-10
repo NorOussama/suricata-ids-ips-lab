@@ -1,0 +1,8 @@
+# Group 12 - custom detection profile
+# Scope: KALI-G12 -> WEB-G12
+
+alert icmp 10.12.10.10 any -> 10.12.20.10 any (msg:"G12 LAB ICMP echo request to WEB"; itype:8; icode:0; classtype:misc-activity; sid:1000001; rev:1;)
+
+alert http 10.12.10.10 any -> 10.12.20.10 80 (msg:"G12 LAB HTTP test resource requested"; flow:established,to_server; http.uri; content:"/lab-test.txt"; bsize:13; classtype:policy-violation; sid:1000002; rev:1;)
+
+alert tcp 10.12.10.10 any -> 10.12.20.10 any (msg:"G12 LAB TCP SYN threshold - possible scan"; flow:stateless; tcp.flags:S,CE; detection_filter:track by_src,count 10,seconds 10; classtype:attempted-recon; sid:1000003; rev:1;)

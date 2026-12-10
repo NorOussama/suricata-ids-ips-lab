@@ -1,0 +1,12 @@
+Thu Oct 29 07:43:19 PM UTC 2026
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 29 Oct 2026 19:43:19 GMT
+Content-Type: text/plain
+Content-Length: 23
+Last-Modified: Thu, 29 Oct 2026 15:03:07 GMT
+Connection: keep-alive
+ETag: "6ae3602b-17"
+Accept-Ranges: bytes
+
+G12_SURICATA_HTTP_TEST

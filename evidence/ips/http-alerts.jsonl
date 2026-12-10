@@ -1,0 +1,1 @@
+{"timestamp":"2026-10-29T22:43:06.738686+0000","event_type":"alert","flow_id":620792026856649,"src_ip":"10.12.10.10","dest_ip":"10.12.20.10","sid":1000002,"rev":2,"action":"blocked","verdict":null,"url":"/lab-test.txt","user_agent":"G12-S20-HTTP-IPS-01-test","signature":"G12 LAB HTTP test resource requested"}

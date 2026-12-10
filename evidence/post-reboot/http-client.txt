@@ -1,0 +1,8 @@
+Start: 2026-10-30T14:54:02.419383829Z
+Normal page before: 200
+curl: (28) Operation timed out after 10011 milliseconds with 0 bytes received
+
+Test resource HTTP status: 000
+Test request curl exit status: 28
+Normal page after: 200
+End: 2026-10-30T14:54:12.561663671Z

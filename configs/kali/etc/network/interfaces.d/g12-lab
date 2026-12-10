@@ -1,0 +1,5 @@
+auto eth1
+iface eth1 inet static
+    address 10.12.10.10/24
+    post-up ip -4 route replace 10.12.20.0/24 via 10.12.10.1 dev eth1 proto static
+    pre-down ip -4 route del 10.12.20.0/24 via 10.12.10.1 dev eth1 || true

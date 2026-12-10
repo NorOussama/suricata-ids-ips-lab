@@ -1,0 +1,9 @@
+Thu Oct 29 07:31:51 PM UTC 2026
+PING 10.12.20.10 (10.12.20.10) 56(84) bytes of data.
+64 bytes from 10.12.20.10: icmp_seq=1 ttl=63 time=4.18 ms
+64 bytes from 10.12.20.10: icmp_seq=2 ttl=63 time=1.00 ms
+64 bytes from 10.12.20.10: icmp_seq=3 ttl=63 time=0.711 ms
+
+--- 10.12.20.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2007ms
+rtt min/avg/max/mdev = 0.711/1.965/4.183/1.572 ms

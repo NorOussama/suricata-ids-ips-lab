@@ -1,0 +1,27 @@
+Interface addresses:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.78.128/24 metric 100 fe80::20c:29ff:fec5:f247/64 
+ens34            UP             10.12.10.1/24 fe80::20c:29ff:fec5:f251/64 
+ens35            UP             10.12.20.1/24 fe80::20c:29ff:fec5:f25b/64 
+
+IPv4 routes:
+default via 192.168.78.2 dev ens33 proto dhcp src 192.168.78.128 metric 100 
+10.12.10.0/24 dev ens34 proto kernel scope link src 10.12.10.1 
+10.12.20.0/24 dev ens35 proto kernel scope link src 10.12.20.1 
+192.168.78.0/24 dev ens33 proto kernel scope link src 192.168.78.128 metric 100 
+192.168.78.2 dev ens33 proto dhcp scope link src 192.168.78.128 metric 100 
+
+IPv4 forwarding:
+net.ipv4.ip_forward = 1
+
+Forwarding firewall rules:
+-P FORWARD DROP
+-A FORWARD -s 10.12.10.0/24 -d 10.12.20.0/24 -i ens34 -o ens35 -j NFQUEUE --queue-num 0
+-A FORWARD -s 10.12.20.0/24 -d 10.12.10.0/24 -i ens35 -o ens34 -j NFQUEUE --queue-num 0
+
+Suricata runtime directory:
+drwxr-xr-x 2 suricata suricata 60 Oct 30 14:43 /run/suricata
+
+Active rules and IPS profile hashes:
+e9bd955065b3d613abc1e64311a43e4b4aba9938e22a310b3a8d55b794a7a801  /etc/suricata/rules/local.rules
+e9bd955065b3d613abc1e64311a43e4b4aba9938e22a310b3a8d55b794a7a801  /etc/suricata/rules/local-ips.rules

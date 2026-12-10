@@ -1,0 +1,7 @@
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+-A FORWARD -s 10.12.10.0/24 -d 10.12.20.0/24 -i ens34 -o ens35 -j NFQUEUE --queue-num 0
+-A FORWARD -s 10.12.20.0/24 -d 10.12.10.0/24 -i ens35 -o ens34 -j NFQUEUE --queue-num 0
+COMMIT

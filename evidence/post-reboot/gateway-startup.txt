@@ -1,0 +1,22 @@
+Fri Oct 30 02:44:11 PM UTC 2026
+
+Previous boot ID:
+5ec23f39-08c9-41ff-8e7f-7da6b587459e
+
+Current boot ID:
+555cd52b-d5fa-4918-91da-c04c0e882382
+
+IPS service:
+NRestarts=0
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+
+Packaged IDS service:
+inactive
+
+Capture mode:
+{"message":"NFQ","return":"OK"}
+
+Loaded rules:
+{"message":[{"id":0,"rules_loaded":53260,"rules_failed":0,"rules_skipped":0}],"return":"OK"}
