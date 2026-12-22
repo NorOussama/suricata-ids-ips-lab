@@ -4,7 +4,7 @@ A three-VM VMware lab that compares passive detection with inline prevention. Su
 
 **Stack** · VMware Workstation · Ubuntu Server 24.04 LTS · Kali Linux · Suricata 8.0.7 · iptables · Nginx
 
-[Lab setup](docs/setup.md) · [Test evidence](evidence/README.md) · [Academic report (French PDF)](docs/report-fr.pdf)
+[Lab setup](docs/setup.md) · [Test evidence](evidence/README.md) · [Video demonstration (4:18)](https://drive.google.com/file/d/1qjLwQFIjsXjf7Ee0kYkrtIBrjaqbUiUm/view) · [Academic report (French PDF)](docs/report-fr.pdf)
 
 ## Network topology
 
@@ -30,6 +30,18 @@ The [engine configuration](configs/suricata/etc/suricata/suricata.yaml) loads th
 | TCP SYN · SID `1000003` | 21 `allowed` alerts in the recorded run. [EVE](evidence/ids/syn-alerts.jsonl) | 21 `allowed` alerts in the recorded run, consistent with the `alert` action. [EVE](evidence/ips/syn-alerts.jsonl) |
 
 After a gateway reboot, the [startup record](evidence/post-reboot/gateway-startup.txt) showed the IPS service active in NFQ mode. The [repeat HTTP test](evidence/post-reboot/http-client.txt) and [matching EVE events](evidence/post-reboot/http-events.jsonl) confirmed the same selective blocking.
+
+## Video demonstration
+
+**[Watch the IPS demonstration on Google Drive](https://drive.google.com/file/d/1qjLwQFIjsXjf7Ee0kYkrtIBrjaqbUiUm/view)** · 4:18 · French narration
+
+We check that Suricata is running in NFQUEUE mode, then compare the results on Kali with the matching alerts in Suricata’s EVE log.
+
+- **ICMP** — Suricata blocks all three pings while the Nginx homepage stays available.
+- **HTTP** — The request for `/lab-test.txt` times out. The homepage returns `200 OK` before and after the test.
+- **TCP SYN** — Suricata logs the scan and allows the traffic, as specified by the `alert` rule.
+
+After rebooting the gateway, we verify that the IPS service starts automatically and repeat the HTTP test to confirm that selective blocking still works.
 
 ## Repository contents
 
